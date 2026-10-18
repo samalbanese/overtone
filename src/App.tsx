@@ -1137,8 +1137,8 @@ export default function App() {
         </span>
         <span>
           Built by{' '}
-          <a href="https://github.com/relaywright" target="_blank" rel="noreferrer">
-            relaywright
+          <a href="https://github.com/samalbanese" target="_blank" rel="noreferrer">
+            Sam Albanese
           </a>{' '}
           with AI.
         </span>

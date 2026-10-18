@@ -4,11 +4,11 @@
 
 OVERTONE shows your audio as a spectrogram: a picture where time runs left to right, pitch runs bottom to top, and louder sounds glow brighter. Unwanted sounds show up as distinct shapes. A hum is a bright line along the bottom, a whistle is a thin line higher up, and a click is a short vertical mark. Draw a box around the shape, turn it down, and switch between the original, your edit, and exactly what was removed. Your audio is never uploaded.
 
-[**Open the studio**](https://relaywright.github.io/overtone/) · [User guide](docs/guide.md) · [Customize it](docs/customizing.md) · [How the processing works](docs/methodology.md)
+[**Open the studio**](https://samalbanese.github.io/overtone/) · [User guide](docs/guide.md) · [Customize it](docs/customizing.md) · [How the processing works](docs/methodology.md)
 
-**See a result without doing anything:** [the whistle removed from _Glasshouse_](https://relaywright.github.io/overtone/#edit=eyJ2IjoxLCJkIjoibWVsb2R5IiwiZSI6W1siciIsMCwxMiwyOTAwLDM0NTAsLTM2XV19) · [the hum removed from _Night circuit_](https://relaywright.github.io/overtone/#edit=eyJ2IjoxLCJkIjoicHVsc2UiLCJlIjpbWyJyIiwwLDEyLDkyLDE1MCwtMzZdXX0) · [the chirp isolated in _Passing signal_](https://relaywright.github.io/overtone/#edit=eyJ2IjoxLCJkIjoiZHJpZnQiLCJlIjpbWyJpIiwzLjYsOC40LDM1MDAsODUwMCwtNjBdXX0). Each link opens the studio with that edit already applied; only the edit settings travel in the address.
+**See a result without doing anything:** [the whistle removed from _Glasshouse_](https://samalbanese.github.io/overtone/#edit=eyJ2IjoxLCJkIjoibWVsb2R5IiwiZSI6W1siciIsMCwxMiwyOTAwLDM0NTAsLTM2XV19) · [the hum removed from _Night circuit_](https://samalbanese.github.io/overtone/#edit=eyJ2IjoxLCJkIjoicHVsc2UiLCJlIjpbWyJyIiwwLDEyLDkyLDE1MCwtMzZdXX0) · [the chirp isolated in _Passing signal_](https://samalbanese.github.io/overtone/#edit=eyJ2IjoxLCJkIjoiZHJpZnQiLCJlIjpbWyJpIiwzLjYsOC40LDM1MDAsODUwMCwtNjBdXX0). Each link opens the studio with that edit already applied; only the edit settings travel in the address.
 
-[![Verify and publish OVERTONE](https://github.com/relaywright/overtone/actions/workflows/deploy.yml/badge.svg)](https://github.com/relaywright/overtone/actions/workflows/deploy.yml)
+[![Verify and publish OVERTONE](https://github.com/samalbanese/overtone/actions/workflows/deploy.yml/badge.svg)](https://github.com/samalbanese/overtone/actions/workflows/deploy.yml)
 
 ![OVERTONE after reducing a whistle: the bright line is gone from the spectrogram and the edit appears in the history](docs/media/studio-edited.png)
 
@@ -107,7 +107,7 @@ Unit tests measure the processed audio itself: perfect reconstruction with no ed
 To run the browser tests against the live site in PowerShell:
 
 ```powershell
-$env:PLAYWRIGHT_BASE_URL = 'https://relaywright.github.io/overtone/'
+$env:PLAYWRIGHT_BASE_URL = 'https://samalbanese.github.io/overtone/'
 npm run test:e2e
 Remove-Item Env:PLAYWRIGHT_BASE_URL
 ```
@@ -133,4 +133,4 @@ The GitHub Actions workflow tests and builds every pull request. A successful pu
 
 OVERTONE's code and generated example sounds are available under the [MIT license](LICENSE). Fonts and dependencies keep their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md). Recordings you import stay yours and live only in browser memory for the session.
 
-Built by [relaywright](https://github.com/relaywright) with AI-assisted development. The code, method, tests and deployment workflow are all public so you can inspect and reproduce the results.
+Built by [Sam Albanese](https://github.com/samalbanese) with AI-assisted development. The code, method, tests and deployment workflow are all public so you can inspect and reproduce the results.

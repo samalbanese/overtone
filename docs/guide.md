@@ -2,7 +2,7 @@
 
 OVERTONE lets you turn down, or keep only, one part of a short recording by drawing a box on a picture of the sound. This guide walks through the screen, how to read that picture, recipes for common problems, and what to do when something doesn't work.
 
-[Open the studio](https://relaywright.github.io/overtone/)
+[Open the studio](https://samalbanese.github.io/overtone/)
 
 ## The screen, top to bottom
 

@@ -75,7 +75,7 @@ The "widen the selection" check reads `FFT_SIZE`, and the downloaded recipe reco
 - **Selection handles.** The grab distance for a box's edges is `reach` in `edgesAt` in `src/components/Spectrogram.tsx`: 8 px for a mouse, 16 px for touch and pen.
 - **Note names.** The hover readout's note names come from `noteName` in `src/audio/pitch.ts`, with A4 at 440 Hz. Change the reference pitch there, or return an empty string to hide them.
 - **Type sizes.** Body copy is 13–14px and the smallest labels are 9–10px, in `src/styles.css`. Nothing on screen is set below 9px, including on phones; keep that floor if you restyle.
-- **Page title, search description and link preview.** `index.html` holds the title, description and the Open Graph and Twitter tags that give the page a picture when its link is pasted into a chat or social post. The picture is `public/social.png`, which `npm run screenshots` regenerates from the real studio. The tags use absolute addresses, so change `https://relaywright.github.io/overtone/` there when you deploy elsewhere.
+- **Page title, search description and link preview.** `index.html` holds the title, description and the Open Graph and Twitter tags that give the page a picture when its link is pasted into a chat or social post. The picture is `public/social.png`, which `npm run screenshots` regenerates from the real studio. The tags use absolute addresses, so change `https://samalbanese.github.io/overtone/` there when you deploy elsewhere.
 
 ## Deploy it somewhere else
 

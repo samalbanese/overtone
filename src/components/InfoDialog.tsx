@@ -101,7 +101,7 @@ export function InfoDialog({ open, onClose }: { open: boolean; onClose: () => vo
           </p>
         </div>
         <div className="dialog-footer">
-          <span>Built by relaywright with AI.</span>
+          <span>Built by Sam Albanese with AI.</span>
           <div className="dialog-links">
             <a href={`${SOURCE_URL}/blob/main/docs/guide.md`} target="_blank" rel="noreferrer">
               Read the full guide <ArrowUpRight size={16} />

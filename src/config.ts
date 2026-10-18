@@ -8,4 +8,4 @@ export const MAX_FILE_MB = 30;
 export const MAX_EDITS = 12;
 
 /** Public source repository, linked from the header and the explanation dialog. */
-export const SOURCE_URL = 'https://github.com/relaywright/overtone';
+export const SOURCE_URL = 'https://github.com/samalbanese/overtone';

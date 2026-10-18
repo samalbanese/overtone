@@ -1,8 +1,8 @@
 # Release verification
 
-Verified on **October 3, 2026** against the public [OVERTONE studio](https://relaywright.github.io/overtone/). The first release was verified on October 2; this pass re-verifies the clearer on-screen copy and documentation added on October 3.
+Verified on **October 3, 2026** against the public [OVERTONE studio](https://samalbanese.github.io/overtone/). The first release was verified on October 2; this pass re-verifies the clearer on-screen copy and documentation added on October 3.
 
-Runtime source: [`9e096a7`](https://github.com/relaywright/overtone/commit/9e096a71cea8a57992b04a7595a051c6860cfc40). [Successful build, tests, and deployment](https://github.com/relaywright/overtone/actions/runs/37140318502). This report is the only change after that commit and does not affect the deployed application.
+Runtime source: [`9e096a7`](https://github.com/samalbanese/overtone/commit/9e096a71cea8a57992b04a7595a051c6860cfc40). [Successful build, tests, and deployment](https://github.com/samalbanese/overtone/actions/runs/37140318502). This report is the only change after that commit and does not affect the deployed application.
 
 The repository was recreated on October 3, 2026 with rewritten history, so commit IDs and Actions runs from the original October 2 publication no longer exist. The application at the `v1.0.0` tag is unchanged apart from its public credit.
 
@@ -65,7 +65,7 @@ npm run test:e2e
 To exercise the public deployment in PowerShell:
 
 ```powershell
-$env:PLAYWRIGHT_BASE_URL = 'https://relaywright.github.io/overtone/'
+$env:PLAYWRIGHT_BASE_URL = 'https://samalbanese.github.io/overtone/'
 npm run test:e2e
 npm run screenshots
 Remove-Item Env:PLAYWRIGHT_BASE_URL

@@ -27,7 +27,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Verify the audio engine
+      - name: Check formatting
+        run: npm run format:check
+      - name: Verify the audio engine and project rules
         run: npm test
       - name: Build the studio
         run: npm run build

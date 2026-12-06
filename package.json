@@ -4,13 +4,14 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 4186",
+    "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4186",
-    "test": "vitest run src/audio",
+    "preview": "vite preview",
+    "test": "vitest run src/audio checks --testTimeout=30000",
+    "check": "npm run format:check && npm test && npm run build",
     "test:e2e": "playwright test",
-    "format": "prettier --write src tests docs *.json *.ts *.md .github/workflows/*.yml",
-    "format:check": "prettier --check src tests docs *.json *.ts *.md .github/workflows/*.yml",
+    "format": "prettier --write src tests checks docs *.json *.ts *.md .github/workflows/*.yml",
+    "format:check": "prettier --check src tests checks docs *.json *.ts *.md .github/workflows/*.yml",
     "screenshots": "node scripts/capture-media.ts"
   },
   "dependencies": {

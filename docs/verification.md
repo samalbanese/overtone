@@ -52,6 +52,20 @@ Two portfolio passes landed on the same day and were merged. Together they add n
 
 Checked locally on the production build: 64 unit tests pass; 58 browser checks pass at 1440px and 390px in Chromium, with the touch-only case skipped on desktop and the pointer-only handle case skipped on the phone project. Screenshots in `docs/media/` and the link preview image were recaptured from this build. The public site will be re-verified after the GitHub Actions deployment of this change; until then, the October 3 evidence above describes the live site.
 
+## December 6, 2026 update
+
+Rules that used to live only in contributor notes are now checked by code. `npm test` runs `checks/repo-rules.test.ts` and `src/audio/invariants.test.ts`, and `npm run test:e2e` runs `tests/design.spec.ts`:
+
+- **Audio stays in the browser.** The source uses none of the browser's network APIs (fetch, XMLHttpRequest, beacons, WebSocket, EventSource, WebRTC), loads no analytics and no remote scripts, styles or media from its HTML, JSX or CSS, and its runtime dependencies are limited to a reviewed list. A browser test makes an edit, opens How it works and exports a WAV, and checks that no request leaves the page's origin.
+- **Nothing private.** Tracked files hold no `.env` files, common API key and token formats, email addresses or phone numbers, and every commit author uses a no-reply address.
+- **Docs match the code.** File size and duration limits written as "up to", "between" or "larger than" a value must match the constants in the source wherever the docs state them, and so must the strength slider's range, the isolate depth and the engine's gain floor. The number of examples must match, every edit kind must be named in the README, guide, methodology and customization guide, every example must be named in the README and guide, and relative links and anchors must resolve. A test also fails if any edit kind can make a sound louder, because the docs and the Removed view describe Removed as only what edits took away.
+- **Edit invariants.** A typed table gives the expected gain inside and outside the selection for every edit kind, and the test measures both. 24 randomized mono and stereo clips check channel count, length, and that the Removed signal is exactly the original minus the edit.
+- **Design floor.** No text under 9px in the CSS or on screen (the studio and the How it works dialog), transitions between 150 and 220 ms, no purple in hex, rgb, hsl or named colors and no color syntax the check cannot read, phone controls at least 24 by 24px in the studio and the dialog, and nothing set to animate or transition when reduced motion is on. The CSS, reduced-motion, target-size, louder-sound and docs checks were each confirmed to fail on a planted violation.
+
+The October 17 entry said no text was under 9px. Three rules were still at 8px (the waveform label, and on phones the file badge and the spectrogram axis heading); the new check found them and they are now 9px. The thumbnail fade was 350 ms and is now 200 ms, and on phones the source link (17px tall) and the two links in the How it works dialog (16px) are now 24px.
+
+Checked locally on the production build: 90 unit and repository tests pass, and all 65 browser checks that run pass at 1440px and 390px in Chromium, with 3 skipped by design (the touch-only case and the phone control-size check on desktop, the pointer-only handle case on the phone). An earlier run under heavy machine load had one share-link failure, which then passed 20 of 20 reruns both with and without these changes. The public site will be re-verified after the GitHub Actions deployment of this change; until then, the October 3 evidence above describes the live site.
+
 ## Reproduce
 
 ```sh

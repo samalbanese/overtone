@@ -30,7 +30,6 @@
   height: 30px;
   color: var(--muted, #858f84);
   font-size: 9px;
-  letter-spacing: 0.11em;
 }
 
 .spectrum-axis-heading > :first-child {
@@ -351,9 +350,6 @@
   padding: 17px 0 5px;
   font-size: 9px;
   color: var(--muted, #858f84);
-}
-.waveform-label > :first-child {
-  letter-spacing: 0.11em;
 }
 .waveform-label > :last-child {
   font-family: 'Space Grotesk', sans-serif;

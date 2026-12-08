@@ -130,7 +130,7 @@ test('the Removed view plays and shows only what the edits took away', async ({ 
   await expect(removed).toBeDisabled();
   const peakOf = async () => {
     const text = await meta.textContent();
-    const match = /PEAK (-?[\d.]+) dBFS/.exec(text ?? '');
+    const match = /Peak (-?[\d.]+) dBFS/.exec(text ?? '');
     expect(match, text ?? '').not.toBeNull();
     return Number(match![1]);
   };

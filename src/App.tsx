@@ -551,7 +551,7 @@ export default function App() {
           <AudioLines size={27} strokeWidth={1.6} />
           <span>OVERTONE</span>
         </a>
-        <div className="header-tag">A SPECTRAL SOUND STUDIO</div>
+        <div className="header-tag">A spectral sound studio</div>
         <nav aria-label="Main navigation">
           <button className="text-button" onClick={() => setAbout(true)}>
             How it works <Info size={15} />
@@ -570,9 +570,6 @@ export default function App() {
       <main>
         <section className="intro" aria-labelledby="headline">
           <div>
-            <div className="eyebrow intro-eyebrow">
-              <span className="small-line" /> LISTEN CLOSER
-            </div>
             <h1 id="headline">
               See sound.
               <br />
@@ -591,7 +588,7 @@ export default function App() {
         </section>
         <section className="examples" aria-label="Choose an example">
           <div className="examples-label">
-            <span className="eyebrow">TRY AN EXAMPLE</span>
+            <span className="eyebrow">Try an example</span>
             <span>Each one hides a sound to remove.</span>
           </div>
           <div className="example-options">
@@ -625,7 +622,7 @@ export default function App() {
             <div className="file-identity">
               <FileAudio size={17} />
               <strong>{clip?.name ?? 'Loading example'}</strong>
-              <span className="file-badge">{demoId ? 'SYNTHESIZED EXAMPLE' : 'LOCAL FILE'}</span>
+              <span className="file-badge">{demoId ? 'Synthesized example' : 'Local file'}</span>
             </div>
             <button
               className="button import-button"
@@ -649,8 +646,8 @@ export default function App() {
               <div className="visual-toolbar">
                 <div className="view-label">
                   <ScanLine size={15} />
-                  <span>SPECTROGRAM</span>
-                  <span className="tag">LOG Hz</span>
+                  <span>Spectrogram</span>
+                  <span className="tag">Log Hz</span>
                 </div>
                 <div className="compare" role="group" aria-label="Compare audio">
                   <button
@@ -733,7 +730,7 @@ export default function App() {
                   aria-hidden="true"
                   title="Output level"
                 >
-                  <span>OUT</span>
+                  <span>Out</span>
                   <div>
                     <i />
                     <b />
@@ -866,10 +863,6 @@ export default function App() {
               )}
             </div>
             <aside className="inspector" aria-label="Edit controls">
-              <div className="inspector-heading">
-                <span className="eyebrow">YOUR SOUND, REFRAMED</span>
-                <span className="tiny-dot" />
-              </div>
               <h2>
                 Pick a sound.
                 <br />
@@ -888,7 +881,7 @@ export default function App() {
               )}
               <div className="edit-controls">
                 <div className="section-label">
-                  <span>01 / SELECT A REGION</span>
+                  <span>Select a region</span>
                   {selection && (
                     <button
                       className="clear-button"
@@ -922,7 +915,7 @@ export default function App() {
                   </span>
                 </div>
                 <div className="section-label">
-                  <span>02 / STRENGTH</span>
+                  <span>Strength</span>
                   <strong>{reduction} dB</strong>
                 </div>
                 <label className="reduction-range">
@@ -968,7 +961,7 @@ export default function App() {
               </div>
               <div className="edit-history">
                 <div className="section-label">
-                  <span>EDIT HISTORY</span>
+                  <span>Edit history</span>
                   <span>{edits.length.toString().padStart(2, '0')}</span>
                 </div>
                 {edits.length === 0 ? (
@@ -1019,8 +1012,8 @@ export default function App() {
               {clip && (
                 <>
                   <span>{(clip.sampleRate / 1000).toFixed(1)} kHz</span>
-                  <span>{clip.channels.length === 2 ? 'STEREO' : 'MONO'}</span>
-                  <span>PEAK {db(current?.stats.peak ?? 0)} dBFS</span>
+                  <span>{clip.channels.length === 2 ? 'Stereo' : 'Mono'}</span>
+                  <span>Peak {db(current?.stats.peak ?? 0)} dBFS</span>
                 </>
               )}
             </div>
@@ -1048,7 +1041,7 @@ export default function App() {
         )}
         <section className="export-row" aria-label="Export your sound">
           <div>
-            <span className="eyebrow">TAKE IT WITH YOU</span>
+            <span className="eyebrow">Take it with you</span>
             <p>
               Export WAV saves the edited sound. A recipe is a small text file listing your edits,
               not the audio. Load one to repeat those edits on the same sound. A link opens an
@@ -1103,7 +1096,7 @@ export default function App() {
               disabled={busy || !original}
               onClick={exportWav}
             >
-              <ArrowDownToLine size={17} /> Export WAV <span>16 BIT</span>
+              <ArrowDownToLine size={17} /> Export WAV <span>16-bit</span>
             </button>
           </div>
         </section>
@@ -1152,7 +1145,7 @@ export default function App() {
           <Upload size={40} />
           <h2>Drop a sound. Look inside.</h2>
           <p>
-            Up to {MAX_DURATION} seconds · {MAX_FILE_MB} MB · mono or stereo
+            Up to {MAX_DURATION} seconds and {MAX_FILE_MB} MB, mono or stereo.
           </p>
         </div>
       )}

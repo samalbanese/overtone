@@ -55,7 +55,7 @@ export function Waveform({ values, duration, playhead, onSeek, disabled = false 
       style={{ '--wave-progress': `${progress * 100}%` } as CSSProperties}
     >
       <div className="waveform-label" id={labelId}>
-        <span>WAVEFORM</span>
+        <span>Waveform</span>
         <span>{hasAudio ? 'Click or drag to seek' : 'Audio overview'}</span>
       </div>
       <div className="waveform-track">

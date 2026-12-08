@@ -134,7 +134,6 @@ svg {
 .header-tag {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 1.8px;
   color: #9ba597;
   margin-right: auto;
   margin-left: 28px;
@@ -176,21 +175,8 @@ svg {
 .eyebrow {
   font-family: var(--mono);
   font-size: 10px;
-  letter-spacing: 1.6px;
   font-weight: 400;
   color: var(--muted);
-}
-.intro-eyebrow {
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 18px;
-}
-.small-line {
-  width: 23px;
-  height: 1px;
-  background: var(--accent);
 }
 h1 {
   font-size: clamp(40px, 4.1vw, 66px);
@@ -347,7 +333,6 @@ h1 span {
 .file-badge {
   font-family: var(--mono);
   font-size: 9px;
-  letter-spacing: 0.7px;
   background: #262c23;
   border: 1px solid #394332;
   color: #a6b599;
@@ -404,7 +389,6 @@ h1 span {
   gap: 8px;
   font-family: var(--mono);
   font-size: 10px;
-  letter-spacing: 1px;
   color: var(--muted);
 }
 .view-label > svg {
@@ -533,10 +517,6 @@ h1 span {
   background: #171c15;
   min-height: 75px;
 }
-.waveform-row > .eyebrow {
-  font-size: 8px;
-  letter-spacing: 1px;
-}
 .waveform-row > *:last-child {
   flex: 1;
   min-width: 0;
@@ -594,7 +574,6 @@ h1 span {
   gap: 8px;
   font-family: var(--mono);
   font-size: 10px;
-  letter-spacing: 1px;
   color: #9da993;
 }
 .level-meter > div {
@@ -717,21 +696,6 @@ h1 span {
   padding: 24px 21px;
   background: linear-gradient(160deg, #21271d, #181d16 80%);
 }
-.inspector-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.inspector-heading .eyebrow {
-  font-size: 9.5px;
-  letter-spacing: 1.25px;
-  color: #b9c2ad;
-}
-.inspector-heading .tiny-dot {
-  background: #b7cda2;
-}
 .inspector h2 {
   font-size: 26px;
   letter-spacing: -0.7px;
@@ -770,7 +734,6 @@ h1 span {
 .section-label {
   font-family: var(--mono);
   font-size: 9.5px;
-  letter-spacing: 0.65px;
   color: #aab79d;
   display: flex;
   align-items: center;
@@ -1078,7 +1041,6 @@ h1 span {
 }
 .site-footer > span:first-child {
   font-size: 11px;
-  letter-spacing: 0.4px;
 }
 .footer-divider {
   margin: 0 10px;
@@ -1183,7 +1145,7 @@ dialog::backdrop {
 }
 .dialog-content h2 {
   font-size: 35px;
-  margin-top: 17px;
+  padding-right: 44px;
   letter-spacing: -1.1px;
 }
 .dialog-lead {
@@ -1358,35 +1320,30 @@ dialog::backdrop {
     column-gap: 35px;
     padding: 24px;
   }
-  .inspector-heading,
   .inspector h2,
   .inspector-copy,
   .target-button {
     grid-column: 1;
   }
-  .inspector-heading {
-    align-self: start;
-    margin-bottom: 12px;
-  }
   .inspector h2 {
     font-size: 27px;
-    grid-row: 2;
+    grid-row: 1;
     align-self: start;
   }
   .inspector-copy {
-    grid-row: 3;
+    grid-row: 2;
     align-self: start;
     margin-top: 10px;
   }
   .target-button {
-    grid-row: 4;
+    grid-row: 3;
     align-self: start;
     margin-top: 12px;
     max-width: 300px;
   }
   .edit-controls {
     grid-column: 2;
-    grid-row: 1 / span 5;
+    grid-row: 1 / span 4;
     border: 0;
     margin: 0;
     padding: 0;
@@ -1465,10 +1422,6 @@ dialog::backdrop {
     align-items: start;
     flex-direction: column;
     gap: 19px;
-  }
-  .intro-eyebrow {
-    font-size: 9px;
-    margin-bottom: 14px;
   }
   h1 {
     font-size: clamp(35px, 7.4vw, 49px);
@@ -1558,7 +1511,6 @@ dialog::backdrop {
   .file-badge {
     font-size: 8px;
     padding: 3px 4px;
-    letter-spacing: 0.25px;
     margin-left: 21px;
   }
   .import-button {
@@ -1621,10 +1573,6 @@ dialog::backdrop {
     gap: 10px;
     min-height: 62px;
   }
-  .waveform-row > .eyebrow {
-    font-size: 9px;
-    letter-spacing: 0.5px;
-  }
   .transport {
     padding: 12px;
     gap: 10px;
@@ -1684,16 +1632,6 @@ dialog::backdrop {
     padding: 21px 17px;
     column-gap: 19px;
   }
-  .inspector-heading {
-    margin-bottom: 10px;
-  }
-  .inspector-heading .eyebrow {
-    font-size: 9px;
-    letter-spacing: 0.75px;
-  }
-  .inspector-heading > .tiny-dot {
-    display: none;
-  }
   .inspector h2 {
     font-size: 24px;
     letter-spacing: -0.6px;
@@ -1716,7 +1654,6 @@ dialog::backdrop {
   }
   .section-label {
     font-size: 9px;
-    letter-spacing: 0.2px;
   }
   .selection-card {
     gap: 7px;

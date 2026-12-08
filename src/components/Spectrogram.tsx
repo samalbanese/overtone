@@ -345,8 +345,8 @@ export function Spectrogram({
     >
       <div className="spectrum-axis-heading" aria-hidden="true">
         <span>Hz</span>
-        <span>FREQUENCY / TIME</span>
-        <span>LOG</span>
+        <span>Frequency / time</span>
+        <span>Log</span>
       </div>
       <div className="spectrum-display">
         <div className="spectrum-frequency-axis" aria-hidden="true">

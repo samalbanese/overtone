@@ -26,7 +26,6 @@ export function InfoDialog({ open, onClose }: { open: boolean; onClose: () => vo
       }}
     >
       <div className="dialog-content">
-        <div className="eyebrow">THE INSTRUMENT / 01</div>
         <button
           className="icon-button dialog-close"
           aria-label="Close explanation"

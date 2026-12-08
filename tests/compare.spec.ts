@@ -34,7 +34,7 @@ async function selectionValues(page: Page) {
 
 async function peakReadout(page: Page) {
   const text = await page.locator('.signal-meta').textContent();
-  const match = /PEAK (−?-?[\d.]+) dBFS/.exec(text ?? '');
+  const match = /Peak (−?-?[\d.]+) dBFS/.exec(text ?? '');
   expect(match, `peak readout missing from "${text}"`).not.toBeNull();
   return Number(match![1].replace('−', '-'));
 }

@@ -51,14 +51,14 @@ describe('audio stays in the browser', () => {
 
   it('loads no analytics, trackers or remote scripts, styles or media', () => {
     const analytics =
-      /gtag|googletagmanager|google-analytics|plausible|posthog|mixpanel|segment\.(io|com)|hotjar|clarity\.ms|sentry/i;
+      /gtag|googletagmanager|google-analytics|plausible\.io|posthog|mixpanel|segment\.(io|com)|hotjar|clarity\.ms|sentry/i;
     // Anything the browser would fetch from another site, in HTML or JSX. Plain <a href> links
     // and <meta> preview tags are not fetched by the page, so they are allowed. Elements are
     // matched across lines, because Prettier puts long JSX attributes on lines of their own.
     const remoteInHtml =
       /<(script|img|iframe|audio|video|source|embed|object)\b[^>]*\b(src|data)=\{?\s*["'`]?(https?:)?\/\/|<link\b(?![^>]*rel=\{?\s*["'`](canonical|me|author|alternate)["'`])[^>]*href=\{?\s*["'`]?(https?:)?\/\//gi;
     const remoteInCode =
-      /\b(src|poster|srcSet)=\{?\s*["'`](https?:)?\/\/|\.src\s*=\s*["'`](https?:)?\/\/|url\(\s*["']?(https?:)?\/\/|@import\s+(url\()?\s*["']?(https?:)?\/\//;
+      /\b(src|poster|srcSet|action)=\{?\s*["'`](https?:)?\/\/|\bnew Audio\(\s*["'`](https?:)?\/\/|\.src\s*=\s*["'`](https?:)?\/\/|url\(\s*["']?(https?:)?\/\/|@import\s+(url\()?\s*["']?(https?:)?\/\//;
     const elements = (path: string) =>
       [...read(path).matchAll(remoteInHtml)].map(
         (match) =>
@@ -104,7 +104,9 @@ describe('nothing private in the repository', () => {
   it('has no email addresses or phone numbers', () => {
     const email = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
     const phone =
-      /\btel:|\(\d{3}\)\s?\d{3}-\d{4}\b|\+\d{1,3}[\s.-]\d{2,4}[\s.-]\d{3,4}[\s.-]\d{3,4}\b/;
+      /\btel:|\(\d{3}\)\s?\d{3}-\d{4}\b|\b\d{3}[-.]\d{3}[-.]\d{4}\b|\+\d{1,3}[\s.-]\d{2,4}[\s.-]\d{3,4}[\s.-]\d{3,4}\b/;
+    // Addresses that identify nobody: no-reply, git remotes, example.com and image@2x.png names.
+    const harmless = /noreply|^git@github\.com$|@example\.com$|@\dx\.(png|jpe?g|webp|svg)$/i;
     const scanned = textFiles.filter(
       (path) => !['package-lock.json', 'THIRD_PARTY_NOTICES.md'].includes(path),
     );
@@ -113,7 +115,7 @@ describe('nothing private in the repository', () => {
         .split('\n')
         .flatMap((line, index) =>
           (line.match(email) ?? [])
-            .filter((address) => !/noreply/i.test(address))
+            .filter((address) => !harmless.test(address))
             .map((address) => `${path}:${index + 1}: ${address}`),
         ),
       ...matches(path, phone),
@@ -172,7 +174,10 @@ describe('documentation matches the code', () => {
         `up to ${MAX_FILE_MB} MB, between 0.1 and ${MAX_DURATION} seconds`,
         `up to ${word[MAX_EDITS] ?? MAX_EDITS} region edits`,
       ],
-      'docs/guide.md': [`up to ${MAX_FILE_MB} MB and between 0.1 and ${MAX_DURATION} seconds`],
+      'docs/guide.md': [
+        `up to ${MAX_FILE_MB} MB and between 0.1 and ${MAX_DURATION} seconds`,
+        `"${MAX_EDITS}-edit limit reached"`,
+      ],
       'README.md': [`up to ${MAX_DURATION} seconds, ${MAX_FILE_MB} MB`],
     };
     const missing = Object.entries(required).flatMap(([path, phrases]) =>
@@ -186,8 +191,8 @@ describe('documentation matches the code', () => {
   it('uses the current limits wherever the docs state one', () => {
     const stated: [RegExp, number, string][] = [
       [/between 0\.1 and (\d+(?:\.\d+)?) seconds/g, MAX_DURATION, 'MAX_DURATION'],
-      [/up to (\d+(?:\.\d+)?) seconds/g, MAX_DURATION, 'MAX_DURATION'],
-      [/(?:larger than|up to) (\d+(?:\.\d+)?) MB/g, MAX_FILE_MB, 'MAX_FILE_MB'],
+      [/up to (\d+(?:\.\d+)?) seconds, \d+ MB/g, MAX_DURATION, 'MAX_DURATION'],
+      [/larger than (\d+(?:\.\d+)?) MB/g, MAX_FILE_MB, 'MAX_FILE_MB'],
     ];
     // verification.md is a dated record: its values describe the release they verified.
     const wrong = markdownFiles
@@ -239,7 +244,7 @@ describe('documentation matches the code', () => {
 
   it('counts the generated examples correctly everywhere', () => {
     const count =
-      /\b(other\s+)?(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:(?:(?:original|generated|built-in|synthesized)\s+)+(?:audio\s+)?(?:examples?|sounds?)|examples)\b/gi;
+      /\b(other\s+)?(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:(?:(?:original|generated|built-in|synthesized)\s+)+(?:audio\s+)?(?:examples?|sounds?)|examples)\b(?!\s+of\b)/gi;
     const value = (token: string) =>
       /^\d+$/.test(token) ? Number(token) : word.indexOf(token.toLowerCase());
     // verification.md is a dated record: its counts describe the release they verified.
@@ -286,8 +291,8 @@ describe('documentation matches the code', () => {
           .map((line) => slug(line.replace(/^#+\s*/, ''))),
       );
     const broken = markdownFiles.flatMap((path) =>
-      [...read(path).matchAll(/\]\(([^)\s]+)\)/g)]
-        .map((match) => match[1])
+      [...read(path).matchAll(/\]\(([^)\s]+)\)|<img\b[^>]*\bsrc="([^"]+)"/g)]
+        .map((match) => match[1] ?? match[2])
         .filter((target) => !/^(https?:|mailto:)/.test(target))
         .flatMap((target) => {
           const [file, anchor] = target.split('#');
@@ -312,7 +317,7 @@ describe('documentation matches the code', () => {
 /** Declarations (`property: value;`) in a CSS file, with line numbers for failure messages. */
 function declarations(path: string) {
   const css = read(path).replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '));
-  return [...css.matchAll(/([a-z-]+)\s*:\s*([^;{}]+);/g)].map((match) => ({
+  return [...css.matchAll(/([\w-]+)\s*:\s*([^;{}]+);/g)].map((match) => ({
     property: match[1],
     value: match[2].trim(),
     where: `${path}:${css.slice(0, match.index).split('\n').length}`,

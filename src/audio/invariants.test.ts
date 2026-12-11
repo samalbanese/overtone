@@ -150,7 +150,8 @@ describe('Removed is only what edits took away', () => {
       sampleRate,
       channels: [Float32Array.from(inside, (value, i) => value + outside[i])],
     };
-    for (const gainDb of [1, 6, 24]) {
+    // Negative gains too: a boosting kind could read the slider's negative value as an amount to add.
+    for (const gainDb of [-60, -12, 1, 6, 24]) {
       const rendered = renderOrRefuse(clip, {
         id: 'probe',
         kind,
@@ -164,7 +165,7 @@ describe('Removed is only what edits took away', () => {
       for (const frequency of [1500, 6000]) {
         expect(
           db(amplitudeAt(rendered, frequency, sampleRate) / 0.25),
-          `${kind} at +${gainDb} dB made ${frequency} Hz louder. README.md, docs/guide.md, ` +
+          `${kind} at ${gainDb} dB made ${frequency} Hz louder. README.md, docs/guide.md, ` +
             'docs/methodology.md and the Removed view in App.tsx say Removed is only what edits ' +
             'took away and that gains run from 0 to −60 dB. Correct them before changing this test.',
         ).toBeLessThan(0.5);

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "about": "Removes a hum, whistle or beep from a short recording, right in the browser.",
+  "live": {
+    "url": "https://samalbanese.github.io/overtone/",
+    "public": true
+  },
+  "repo": "https://github.com/samalbanese/overtone",
+  "demo": "live"
+}

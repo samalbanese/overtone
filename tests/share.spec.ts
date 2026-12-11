@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { DEMOS } from '../src/audio/demos';
 
 async function openStudio(page: Page, path = './') {
   await page.goto(path);
@@ -179,7 +180,7 @@ test('the hover readout names the nearest musical note', async ({ page }) => {
 
 test('example thumbnails are real, distinct spectrograms', async ({ page }) => {
   await openStudio(page);
-  await expect(page.locator('.thumbnail--ready')).toHaveCount(3);
+  await expect(page.locator('.thumbnail--ready')).toHaveCount(DEMOS.length);
   const pictures = await page.evaluate(() =>
     Array.from(document.querySelectorAll<HTMLCanvasElement>('.thumbnail-canvas')).map((canvas) => {
       const context = canvas.getContext('2d')!;
@@ -196,13 +197,13 @@ test('example thumbnails are real, distinct spectrograms', async ({ page }) => {
       return { width: canvas.width, height: canvas.height, brightest, darkest, sum };
     }),
   );
-  expect(pictures).toHaveLength(3);
+  expect(pictures).toHaveLength(DEMOS.length);
   for (const picture of pictures) {
     expect(picture.width).toBe(96);
     expect(picture.height).toBe(40);
     expect(picture.brightest).toBeGreaterThan(120);
     expect(picture.darkest).toBeLessThan(20);
   }
-  expect(new Set(pictures.map((picture) => picture.sum)).size).toBe(3);
+  expect(new Set(pictures.map((picture) => picture.sum)).size).toBe(DEMOS.length);
   await expect(page.getByRole('img', { name: 'Spectrogram of Glasshouse' })).toBeVisible();
 });

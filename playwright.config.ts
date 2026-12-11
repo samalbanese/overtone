@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const hostedUrl = process.env.PLAYWRIGHT_BASE_URL;
-const baseURL = hostedUrl ?? 'http://127.0.0.1:4186/overtone/';
+const baseURL = hostedUrl ?? `http://127.0.0.1:${process.env.OVERTONE_PORT ?? 4186}/overtone/`;
 
 export default defineConfig({
   testDir: './tests',

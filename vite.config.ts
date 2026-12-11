@@ -1,7 +1,12 @@
 /// <reference types="node" />
 import { execFileSync } from 'node:child_process';
-import { defineConfig, type Plugin } from 'vite';
+import type { Plugin } from 'vite';
+import { configDefaults, defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+
+/** Local port for dev and preview. Set OVERTONE_PORT to run two checkouts side by side. */
+const port = Number(process.env.OVERTONE_PORT ?? 4186);
+const server = { host: '127.0.0.1', port, strictPort: true };
 
 /** The commit being built: the CI's own value first, else the checkout's. Undefined when neither is a full sha. */
 function builtCommit(): string | undefined {
@@ -34,4 +39,11 @@ function versionJson(): Plugin {
   };
 }
 
-export default defineConfig({ plugins: [react(), versionJson()], base: '/overtone/' });
+export default defineConfig({
+  plugins: [react(), versionJson()],
+  base: '/overtone/',
+  server,
+  preview: server,
+  // Agent worktrees live in .claude/worktrees inside the checkout; their copies of the tests are not this checkout's.
+  test: { exclude: [...configDefaults.exclude, '.claude/**'] },
+});
